@@ -1,0 +1,27 @@
+# spec-v1 Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2025-10-05
+
+## Active Technologies
+- Python 3.11+ (standard library focused) + None (pure Python stdlib) (001-i-want-to)
+- TypeScript 5.0+ with React 18+ + React, Vite, Tailwind CSS (or CSS-in-JS) (001-i-want-to)
+- Browser localStorage for game state persistence (001-i-want-to)
+
+## Project Structure
+```
+src/
+tests/
+```
+
+## Commands
+cd src [ONLY COMMANDS FOR ACTIVE TECHNOLOGIES][ONLY COMMANDS FOR ACTIVE TECHNOLOGIES] pytest [ONLY COMMANDS FOR ACTIVE TECHNOLOGIES][ONLY COMMANDS FOR ACTIVE TECHNOLOGIES] ruff check .
+
+## Code Style
+Python 3.11+ (standard library focused): Follow standard conventions
+
+## Recent Changes
+- 001-i-want-to: Added TypeScript 5.0+ with React 18+ + React, Vite, Tailwind CSS (or CSS-in-JS)
+- 001-i-want-to: Added Python 3.11+ (standard library focused) + None (pure Python stdlib)
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->

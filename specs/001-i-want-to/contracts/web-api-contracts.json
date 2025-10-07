@@ -1,0 +1,353 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Dice Rolling Game Web API",
+    "version": "1.0.0",
+    "description": "Web application API contracts for the two-player dice rolling game"
+  },
+  "paths": {
+    "/api/roll": {
+      "post": {
+        "summary": "Roll the die for current player",
+        "description": "Rolls the die for the current player and processes the result",
+        "responses": {
+          "200": {
+            "description": "Successful roll",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RollResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid game state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/status": {
+      "get": {
+        "summary": "Get current game status",
+        "description": "Returns the current state of the game",
+        "responses": {
+          "200": {
+            "description": "Current game status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/new-game": {
+      "post": {
+        "summary": "Start a new game",
+        "description": "Resets the game state and starts a fresh game",
+        "responses": {
+          "200": {
+            "description": "New game started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewGameResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/save-state": {
+      "post": {
+        "summary": "Save current game state",
+        "description": "Saves the current game state to localStorage",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GameState"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Game state saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/load-state": {
+      "get": {
+        "summary": "Load saved game state",
+        "description": "Loads the previously saved game state from localStorage",
+        "responses": {
+          "200": {
+            "description": "Game state loaded successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoadResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No saved game state found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RollResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "player_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2,
+            "example": 1
+          },
+          "player_name": {
+            "type": "string",
+            "example": "Player 1"
+          },
+          "rolled_value": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "example": 4
+          },
+          "is_winner": {
+            "type": "boolean",
+            "example": false
+          },
+          "game_state": {
+            "type": "string",
+            "enum": ["WAITING_FOR_ROLL", "GAME_OVER", "NEW_GAME"],
+            "example": "WAITING_FOR_ROLL"
+          },
+          "next_player": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2,
+            "example": 2
+          },
+          "game_number": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "animation_duration": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 1500
+          }
+        },
+        "required": ["success", "player_id", "player_name", "rolled_value", "is_winner", "game_state", "next_player", "game_number", "animation_duration"]
+      },
+      "StatusResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "game_number": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "game_state": {
+            "type": "string",
+            "enum": ["WAITING_FOR_ROLL", "GAME_OVER", "NEW_GAME"],
+            "example": "WAITING_FOR_ROLL"
+          },
+          "current_player": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2,
+            "example": 1
+          },
+          "players": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlayerStatus"
+            }
+          }
+        },
+        "required": ["success", "game_number", "game_state", "current_player", "players"]
+      },
+      "PlayerStatus": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2,
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Player 1"
+          },
+          "previous_roll": {
+            "type": ["integer", "null"],
+            "minimum": 1,
+            "maximum": 6,
+            "example": 4
+          },
+          "is_winner": {
+            "type": "boolean",
+            "example": false
+          },
+          "total_wins": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 3
+          }
+        },
+        "required": ["id", "name", "previous_roll", "is_winner", "total_wins"]
+      },
+      "NewGameResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "message": {
+            "type": "string",
+            "example": "New game started!"
+          },
+          "game_number": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 2
+          },
+          "current_player": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2,
+            "example": 1
+          }
+        },
+        "required": ["success", "message", "game_number", "current_player"]
+      },
+      "GameState": {
+        "type": "object",
+        "properties": {
+          "game_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "game_state": {
+            "type": "string",
+            "enum": ["WAITING_FOR_ROLL", "GAME_OVER", "NEW_GAME"]
+          },
+          "current_player": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "players": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlayerStatus"
+            }
+          },
+          "die_value": {
+            "type": ["integer", "null"],
+            "minimum": 1,
+            "maximum": 6
+          }
+        },
+        "required": ["game_number", "game_state", "current_player", "players", "die_value"]
+      },
+      "SaveResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "message": {
+            "type": "string",
+            "example": "Game state saved successfully"
+          }
+        },
+        "required": ["success", "message"]
+      },
+      "LoadResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "game_state": {
+            "$ref": "#/components/schemas/GameState"
+          }
+        },
+        "required": ["success", "game_state"]
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": false
+          },
+          "error": {
+            "type": "string",
+            "example": "Invalid game state: cannot roll when game is over"
+          },
+          "error_code": {
+            "type": "string",
+            "example": "INVALID_STATE"
+          },
+          "user_message": {
+            "type": "string",
+            "example": "Please start a new game to continue playing"
+          }
+        },
+        "required": ["success", "error", "user_message"]
+      }
+    }
+  }
+}
+

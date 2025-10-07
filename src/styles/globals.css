@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for the dice rolling game */
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Dice animation styles will be added here */
+  .dice-container {
+    perspective: 1000px;
+  }
+
+  .dice {
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease-in-out;
+  }
+
+  .dice.rolling {
+    animation: roll 1.5s ease-in-out;
+  }
+
+  @keyframes roll {
+    0% {
+      transform: rotateX(0deg) rotateY(0deg);
+    }
+    25% {
+      transform: rotateX(90deg) rotateY(90deg);
+    }
+    50% {
+      transform: rotateX(180deg) rotateY(180deg);
+    }
+    75% {
+      transform: rotateX(270deg) rotateY(270deg);
+    }
+    100% {
+      transform: rotateX(360deg) rotateY(360deg);
+    }
+  }
+
+  /* Button styles */
+  .game-button {
+    @apply px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Player status indicators */
+  .player-active {
+    @apply ring-4 ring-yellow-400 ring-opacity-75;
+  }
+
+  .player-winner {
+    @apply ring-4 ring-green-400 ring-opacity-75;
+  }
+}
+
